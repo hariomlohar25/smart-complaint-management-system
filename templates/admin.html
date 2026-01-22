@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | Complaint Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 28px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ede9fe, #f5f3ff);
+            color: #1e293b;
+        }
+
+        .header {
+            margin-bottom: 20px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-weight: 600;
+            font-size: 26px;
+            background: linear-gradient(90deg, #6d28d9, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            margin-top: 6px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .table-card {
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+            overflow-x: auto;
+            padding: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        thead {
+            background: #ede9fe;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 13px;
+            vertical-align: top;
+        }
+
+        th {
+            font-weight: 600;
+            color: #4c1d95;
+        }
+
+        tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: #faf5ff;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .badge-category {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .priority-high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .priority-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .priority-low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>Admin Dashboard</h2>
+    <p>View and manage all submitted complaints</p>
+</div>
+
+<div class="table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Contact</th>
+                <th>Complaint</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Submitted At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if complaints|length == 0 %}
+                <tr>
+                    <td colspan="7" class="empty">No complaints submitted yet</td>
+                </tr>
+            {% endif %}
+
+            {% for c in complaints %}
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.name }}</td>
+                <td>{{ c.contact }}</td>
+                <td>{{ c.complaint }}</td>
+                <td>
+                    <span class="badge badge-category">{{ c.category }}</span>
+                </td>
+                <td>
+                    {% if c.priority|lower == 'high' %}
+                        <span class="badge priority-high">{{ c.priority }}</span>
+                    {% elif c.priority|lower == 'medium' %}
+                        <span class="badge priority-medium">{{ c.priority }}</span>
+                    {% else %}
+                        <span class="badge priority-low">{{ c.priority }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ c.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

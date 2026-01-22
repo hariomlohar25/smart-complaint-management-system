@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Complaint Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* LIGHT PURPLE BACKGROUND */
+            --bg-gradient: linear-gradient(135deg, #ede9fe, #f5f3ff, #faf5ff);
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --primary: #6d28d9;
+            --secondary: #64748b;
+            --border: #e5e7eb;
+        }
+
+        body.dark {
+            --bg-gradient: linear-gradient(135deg, #020617, #0f172a);
+            --card-bg: #020617;
+            --text-color: #e5e7eb;
+            --primary: #38bdf8;
+            --secondary: #94a3b8;
+            --border: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        /* Dark mode toggle */
+        .toggle {
+            position: fixed;
+            top: 18px;
+            right: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--secondary);
+        }
+
+        .toggle input {
+            display: none;
+        }
+
+        .slider {
+            width: 46px;
+            height: 24px;
+            background: var(--border);
+            border-radius: 50px;
+            position: relative;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            top: 3px;
+            left: 3px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        input:checked + .slider {
+            background: var(--primary);
+        }
+
+        input:checked + .slider::before {
+            transform: translateX(22px);
+        }
+
+        /* Card */
+        .card {
+            width: 100%;
+            max-width: 460px;
+            background: var(--card-bg);
+            padding: 34px;
+            border-radius: 18px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 6px;
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: var(--secondary);
+            margin-bottom: 28px;
+        }
+
+        label {
+            font-size: 13px;
+            color: var(--secondary);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-color);
+            font-size: 14px;
+            margin-bottom: 18px;
+            transition: border 0.25s, box-shadow 0.25s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(109,40,217,0.2);
+        }
+
+        textarea {
+            height: 110px;
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(109,40,217,0.12);
+            border: 1px solid var(--border);
+        }
+
+        .result strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 15px;
+        }
+
+        .success {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                margin: 16px;
+                padding: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Dark Mode Toggle -->
+<label class="toggle">
+    Dark Mode
+    <input type="checkbox" id="darkToggle">
+    <span class="slider"></span>
+</label>
+
+<div class="card">
+    <div class="title">Complaint Management System</div>
+    <div class="subtitle">AI-powered category & priority prediction</div>
+
+    <form method="POST">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Contact Number</label>
+        <input type="text" name="contact" placeholder="Enter contact number" required>
+
+        <label>Complaint</label>
+        <textarea name="complaint" placeholder="Describe your issue clearly..." required></textarea>
+
+        <button type="submit">Submit Complaint</button>
+    </form>
+
+    {% if success %}
+    <div class="result">
+        <strong>Predicted Category:</strong> {{ category }}
+        <strong>Predicted Priority:</strong> {{ priority }}
+    </div>
+    <div class="success">Complaint submitted successfully</div>
+    {% endif %}
+</div>
+
+<script>
+    const toggle = document.getElementById("darkToggle");
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+        toggle.checked = true;
+    }
+
+    toggle.addEventListener("change", () => {
+        document.body.classList.toggle("dark");
+        localStorage.setItem(
+            "theme",
+            document.body.classList.contains("dark") ? "dark" : "light"
+        );
+    });
+</script>
+
+</body>
+</html>
